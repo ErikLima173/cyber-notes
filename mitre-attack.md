@@ -1,54 +1,54 @@
 # 🎯 MITRE ATT&CK
 
-O [MITRE ATT&CK](https://attack.mitre.org) organiza o que atacantes fazem em **táticas** (o objetivo) e **técnicas** (como fazem). No SOC, ele serve para dar nome ao que o alerta mostra e para pensar no próximo passo do atacante.
+[MITRE ATT&CK](https://attack.mitre.org) organizes what attackers do into **tactics** (the goal) and **techniques** (how they do it). In a SOC, it helps put a name on what an alert shows and think about the attacker's next step.
 
-## as 14 táticas (Enterprise), na ordem
+## the 14 tactics (Enterprise), in order
 
-| # | tática | ID | objetivo do atacante |
+| # | tactic | ID | attacker's goal |
 | --- | --- | --- | --- |
-| 1 | Reconnaissance | TA0043 | juntar informação sobre o alvo |
-| 2 | Resource Development | TA0042 | preparar infraestrutura, contas e ferramentas |
-| 3 | Initial Access | TA0001 | entrar na rede |
-| 4 | Execution | TA0002 | rodar código |
-| 5 | Persistence | TA0003 | continuar lá depois de um reboot |
-| 6 | Privilege Escalation | TA0004 | ganhar mais permissão |
-| 7 | Defense Evasion | TA0005 | não ser detectado |
-| 8 | Credential Access | TA0006 | roubar senhas e tokens |
-| 9 | Discovery | TA0007 | entender o ambiente |
-| 10 | Lateral Movement | TA0008 | pular para outras máquinas |
-| 11 | Collection | TA0009 | juntar os dados de interesse |
-| 12 | Command and Control | TA0011 | controlar as máquinas invadidas |
-| 13 | Exfiltration | TA0010 | tirar os dados de lá |
-| 14 | Impact | TA0040 | destruir, criptografar ou parar sistemas |
+| 1 | Reconnaissance | TA0043 | gather information about the target |
+| 2 | Resource Development | TA0042 | set up infrastructure, accounts and tools |
+| 3 | Initial Access | TA0001 | get into the network |
+| 4 | Execution | TA0002 | run code |
+| 5 | Persistence | TA0003 | stay in after a reboot |
+| 6 | Privilege Escalation | TA0004 | gain higher permissions |
+| 7 | Defense Evasion | TA0005 | avoid being detected |
+| 8 | Credential Access | TA0006 | steal passwords and tokens |
+| 9 | Discovery | TA0007 | learn the environment |
+| 10 | Lateral Movement | TA0008 | move to other machines |
+| 11 | Collection | TA0009 | gather the data of interest |
+| 12 | Command and Control | TA0011 | control compromised machines |
+| 13 | Exfiltration | TA0010 | get the data out |
+| 14 | Impact | TA0040 | destroy, encrypt or disrupt systems |
 
-## técnicas que mais aparecem em alerta
+## techniques that show up most in alerts
 
-| técnica | ID | onde aparece |
+| technique | ID | where it shows up |
 | --- | --- | --- |
-| Phishing | T1566 | e-mail com anexo ou link malicioso |
-| Valid Accounts | T1078 | login com senha roubada |
-| Brute Force | T1110 | muitas falhas de login (4625, `auth.log`) |
+| Phishing | T1566 | email with a malicious attachment or link |
+| Valid Accounts | T1078 | login with a stolen password |
+| Brute Force | T1110 | many failed logins (4625, `auth.log`) |
 | Command and Scripting Interpreter: PowerShell | T1059.001 | `powershell.exe -enc ...` |
-| Scheduled Task/Job | T1053 | tarefa agendada nova (4698, cron) |
-| Boot or Logon Autostart: Registry Run Keys | T1547.001 | chave `Run` alterada (Sysmon 13) |
-| OS Credential Dumping | T1003 | acesso à memória do `lsass.exe` (Sysmon 10) |
-| Network Service Discovery | T1046 | varredura de portas |
-| Remote Services: RDP | T1021.001 | logon tipo 10 vindo de dentro da rede |
-| Remote Services: SMB/Windows Admin Shares | T1021.002 | acesso a `C$`, `ADMIN$` |
-| Application Layer Protocol | T1071 | C2 escondido em HTTP/HTTPS ou DNS |
-| Indicator Removal: Clear Windows Event Logs | T1070.001 | eventos 1102 e 104 |
-| Exfiltration Over Web Service | T1567 | upload grande para nuvem |
+| Scheduled Task/Job | T1053 | new scheduled task (4698, cron) |
+| Boot or Logon Autostart Execution: Registry Run Keys | T1547.001 | `Run` key changed (Sysmon 13) |
+| OS Credential Dumping | T1003 | access to `lsass.exe` memory (Sysmon 10) |
+| Network Service Discovery | T1046 | port scanning |
+| Remote Services: RDP | T1021.001 | logon type 10 from inside the network |
+| Remote Services: SMB/Windows Admin Shares | T1021.002 | access to `C$`, `ADMIN$` |
+| Application Layer Protocol | T1071 | C2 hidden in HTTP/HTTPS or DNS |
+| Indicator Removal: Clear Windows Event Logs | T1070.001 | events 1102 and 104 |
+| Exfiltration Over Web Service | T1567 | large upload to the cloud |
 | Data Encrypted for Impact | T1486 | ransomware |
 
-## pirâmide da dor
+## pyramid of pain
 
-Quanto mais alto o indicador que você bloqueia, mais caro fica para o atacante trocar:
+The higher the indicator you block, the more it costs the attacker to change it:
 
 ```
-            /\        TTPs (comportamento)        ← mais difícil de trocar
-           /  \       ferramentas
-          /    \      artefatos de rede e de host
-         /      \     domínios
-        /        \    endereços IP
-       /__________\   hashes                      ← trivial de trocar
+            /\        TTPs (behavior)            ← hardest to change
+           /  \       tools
+          /    \      network and host artifacts
+         /      \     domain names
+        /        \    IP addresses
+       /__________\   hashes                     ← trivial to change
 ```
