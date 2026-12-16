@@ -1,7 +1,7 @@
 <h1 align="center">📓 cyber-notes</h1>
 
 <p align="center">
-  caderno de estudos de um futuro blue teamer (=^･ω･^=)<br />
+  caderno de estudos de um futuro blue teamer<br />
   colas rápidas de redes, linux, windows e MITRE ATT&CK para consultar no dia a dia de um SOC
 </p>
 
@@ -23,7 +23,7 @@
 | [🚨 triagem de alertas](triagem-de-alertas.md) | roteiro de triagem e modelo de relatório de incidente |
 | [🔗 recursos](recursos.md) | onde praticar e documentação oficial |
 
-## 🐾 como uso
+## 🧭 como uso
 
 Escrevo as colas enquanto estudo e volto nelas quando preciso lembrar de algo rápido. Quando um assunto cresce, ele ganha um arquivo próprio.
 
